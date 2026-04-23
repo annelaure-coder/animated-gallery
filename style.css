@@ -1,20 +1,29 @@
-.banner{
-width: 100%;
-height: 100vh;
-text-align: center;
-overflow: hidden;
-position: relative;
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #2e3047 0%, #0b0c10 100%);
 }
-.banner .slider{
+
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.banner .slider {
     position: absolute;
     width: 200px;
     height: 250px;
-    top: 10%;
+    top: 15%;
     left: calc(50% - 100px);
     transform-style: preserve-3d;
     transform: perspective(1000px);
-    animation: laure 20s linear infinite;
+    animation: laure 25s linear infinite;
     z-index: 2;
+}
+.banner:hover .slider {
+    animation-play-state: paused;
 }
 @keyframes laure {
     from{
@@ -24,17 +33,26 @@ position: relative;
     }
     
 }
-.banner .slider .item{
+.banner .slider .item {
     position: absolute;
     inset: 0 0 0 0;
     transform:
       rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
       translateZ(550px);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    -webkit-box-reflect: below 15px linear-gradient(transparent, transparent, rgba(0,0,0,0.4));
 }
-.banner .slider .item img{
+.banner .slider .item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.banner .slider .item:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
 }
 .banner .content{
     z-index: 1;
@@ -51,12 +69,59 @@ position: relative;
     background-position: top center;
 }
 
-.banner .content h1{
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    font-size: 40px;
-    opacity: 0.5;
-    line-height: 1em;
-    color:#25283B;
+.banner .content {
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.banner .content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    font-weight: 700;
+    opacity: 0.85;
+    line-height: 1.2em;
+    color: #e0e2e8;
     position: relative;
     z-index: 5;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.6);
+    margin-top: -150px; /* Adjusting vertical position to balance with the slider */
+}
+
+/* Make it responsive */
+@media (max-width: 1200px) {
+    .banner .slider .item {
+        transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)) translateZ(450px);
+    }
+    .banner .content h1 {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 900px) {
+    .banner .slider .item {
+        transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)) translateZ(350px);
+    }
+    .banner .content h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .banner .slider .item {
+        transform: rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg)) translateZ(250px);
+    }
+    .banner .slider {
+        width: 120px;
+        height: 150px;
+        left: calc(50% - 60px);
+    }
+    .banner .content h1 {
+        font-size: 30px;
+        margin-top: -100px;
+    }
 }
